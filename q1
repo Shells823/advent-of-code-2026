@@ -2,18 +2,13 @@ import sys
 def main():
     count = {}
     f = open("./Day1-Input", "r")
-    try:
-        for line in f:
-            line = line[:-1]
-            if line not in count:
-                count[line] = 0
-            count[line] += 1
-            
-    except Exception as e:
-        print(f'An Error occured: {e}')
-        f.close()
-
+    for line in f:
+        line = line[:-1]
+        if line not in count:
+            count[line] = 0
+        count[line] += 1
     count_sorted = sorted(count.items(), key=lambda item: item[1], reverse=True)
+
     top3 = count_sorted[:3]
     print(f'3 Most Common Numbers: {top3}, Product: {int(top3[0][0]) * int(top3[1][0]) * int(top3[2][0])}')
 
@@ -21,6 +16,7 @@ def main():
     bot3 = count_sorted[-3:]
     print(f'3 Least Common Numbers: {bot3}, Product: {int(bot3[0][0]) * int(bot3[1][0]) * int(bot3[2][0])}')
     
+    f.close()
     return 0
 
 if __name__ == "__main__":
