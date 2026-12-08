@@ -1,0 +1,21 @@
+def main():
+    count = {}
+    f = open("./Day1-Input", "r")
+    try:
+        for line in f:
+            line = line[:-1]
+            if line not in count:
+                count[line] = 0
+            count[line] += 1
+            
+    except Exception as e:
+        print(f'An Error occured: {e}')
+        f.close()
+
+    top3 = sorted(count.items(), key=lambda item: item[1], reverse=True)[:3]
+    print(f'3 Most Common Numbers: {top3}, Product: {top3[0][1] * top3[1][1] * top3[2][1]}')
+    
+    return 0
+
+if __name__ == "__main__":
+    sys.exit(main())
