@@ -2,7 +2,7 @@ import sys
 def main():
     f = open("./Day2-Input", "r")
     program = list(f.read())
-    waypoint = list('roygbv') 
+    waypoint = list('roygbv')
     distance = 0
     if program[0] == 'r':
         distance += 6
@@ -11,7 +11,12 @@ def main():
     backstep = program[0]
 
     for step in program[1:]:
-        distance += (6 if waypoint.index(step) == waypoint.index(backstep) else (waypoint.index(step) - waypoint.index(backstep) + (6 if waypoint.index(step) < waypoint.index(backstep) else 0)))
+        then = waypoint.index(backstep)
+        now = waypoint.index(step)
+        if now > then:
+            distance += now - then
+        else:
+            distance += (6 + (now - then))
         backstep = step
     
     print(f'Total distance: {distance}')
