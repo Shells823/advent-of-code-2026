@@ -1,8 +1,8 @@
 import sys
-def main():
-    f = open("./Day2-Input", "r")
-    program = list(f.read())
-    waypoint = list('roygbv')
+
+waypoint = list('roygbv')
+
+def measure_distance(program):
     distance = 0
     if program[0] == 'r':
         distance += 6
@@ -18,9 +18,26 @@ def main():
         else:
             distance += (6 + (now - then))
         backstep = step
+    return distance
+
+def main():
+    f = open("./Day2-Input", "r")
+    program = list(f.read())
     
+    distance = measure_distance(program)
     print(f'Total distance: {distance}')
 
+    # Part 2: 
+    # Doesn't need to be sorted cuz u can just count, but this was my first idea lol
+    order_map = {}
+    start = waypoint.index('r')
+    rearranged_waypoint = list(waypoint[start::-1] + waypoint[-1:start:-1])
+    for item in rearranged_waypoint:
+        order_map[item] = rearranged_waypoint.index(item)
+    rearranged_program = sorted(program, key=lambda x: order_map.get(x, len(waypoint)))
+
+    distance_p2 = measure_distance(rearranged_program)
+    print(f'Total distance (Part 2): {distance_p2}')
     f.close()
     return 0
 
